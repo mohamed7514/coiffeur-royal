@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { allServices, business, nameFor, servicePath } from "@/lib/business";
 import { content, duration, price, type Locale } from "@/lib/content";
-import { localLandingCopy, localLandingPaths } from "@/lib/local-landing";
+import { copyFor, landingPaths, coiffeurLandingPath, localLandingPaths, type LandingVariant } from "@/lib/local-landing";
 import { serviceCopy } from "@/lib/services-content";
 import { gallery } from "@/lib/gallery";
 import salon from "@/public/salon-hd.webp";
@@ -20,22 +20,18 @@ const featuredServices = ["coupe", "coupe-barbe", "barbe", "enfant"].map(
   id => allServices.find(service => service.id === id)!,
 );
 
-export function LocalLandingPage({ locale }: { locale: Locale }) {
+export function LocalLandingPage({ locale, variant = "barbier" }: { locale: Locale; variant?: LandingVariant }) {
   const c = content[locale];
-  const copy = localLandingCopy[locale];
+  const copy = copyFor(locale, variant);
+  const path = variant === "coiffeur" ? coiffeurLandingPath : localLandingPaths[locale];
   const haircut = allServices.find((service) => service.id === "coupe")!;
   const heroPhoto = gallery[0];
-  const faqs = [
-    [copy.walkInQuestion, copy.walkInAnswer],
-    [copy.locationQuestion, copy.locationAnswer],
-    [copy.styleQuestion, copy.styleAnswer],
-    [copy.paymentQuestion, copy.paymentAnswer],
-  ];
+  const faqs = copy.faqs;
 
   return (
     <div className="landing-page">
-      <JsonLd locale={locale} path={localLandingPaths[locale]} />
-      <Nav locale={locale} languagePaths={localLandingPaths} localNavigation />
+      <JsonLd locale={locale} path={path} />
+      <Nav locale={locale} languagePaths={landingPaths(variant)} localNavigation />
       <main className="wrapper landing-wrapper">
         <Lines />
         <section className="section shell landing-hero">
@@ -59,6 +55,7 @@ export function LocalLandingPage({ locale }: { locale: Locale }) {
                 <strong>{business.address.street}</strong><br />{copy.location}
               </a>
             </address>
+            <p className="mt-2 text-sm font-semibold">{copy.parking}</p>
             <LandingActions locale={locale} placement="local-landing" />
             <div className="landing-hours" aria-label={c.visit.hoursLabel}><Hours locale={locale} compact /></div>
             <RatingLink locale={locale} />
@@ -78,9 +75,9 @@ export function LocalLandingPage({ locale }: { locale: Locale }) {
           </figure>
         </section>
 
-        <HaircutWork locale={locale} compact />
+        <HaircutWork locale={locale} compact title={copy.workTitle} lead={copy.workLead} />
         <div className="section shell">
-          <ReviewHighlight locale={locale} context="local" />
+          <ReviewHighlight locale={locale} context={variant === "coiffeur" ? "coiffeur" : "local"} />
         </div>
 
         <section id="services" className="section shell">

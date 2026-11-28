@@ -23,6 +23,9 @@ export type ServiceCopy = {
   /** Résumé court près du prix ; le détail reste disponible dans la page. */
   summary?: string;
   heading?: string;
+  /** Titre H1 de la page quand il doit reprendre la recherche (lieu, « près de moi »),
+   *  sans toucher à `heading` qui sert aussi au titre Google. */
+  h1?: string;
   /** Ce que la séance comprend. */
   includes: string[];
   /** À qui ça s'adresse, ou quand y penser. */
@@ -50,6 +53,8 @@ export const serviceCopy: Record<ServiceId, Pair> = {
     en: {
       tagline: "Haircut with edges and neckline finished",
       heading: "Men’s haircut",
+      // Reçoit les clics de « haircut near me » : le H1 le dit, avec le lieu.
+      h1: "Men’s haircut near you in Hull, Gatineau",
       summary: "Scissors or clippers, with your edges and neckline finished and your hair styled. Bring a photo to discuss the cut you want.",
       lead: "Discuss the length and finish you want with your barber before the cut starts. Your haircut uses scissors, clippers or both, with the edges, neckline and sideburns finished. Styling is included.",
       includes: [

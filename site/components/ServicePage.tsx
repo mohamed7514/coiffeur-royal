@@ -76,7 +76,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                 <div className="mini mt-2">RoyalMK · Hull, Gatineau</div>
 
                 <h1 className="display landing-title">
-                  {copy.heading ?? name}
+                  {copy.h1 ?? copy.heading ?? name}
                 </h1>
 
                 <div className="landing-offer" data-landing-price>
@@ -98,6 +98,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                     <strong>{business.address.street}</strong><br />Hull, Gatineau
                   </a>
                 </address>
+                <p className="mt-2 text-sm font-semibold">{locale === "fr" ? "Stationnement gratuit." : "Free parking."}</p>
                 <LandingActions locale={locale} placement={"service-" + service.id} service={service.id} />
                 <p className="mt-3 max-w-[46ch] text-sm text-mute">{c.svc.walkInNote}</p>
                 <RatingLink locale={locale} />

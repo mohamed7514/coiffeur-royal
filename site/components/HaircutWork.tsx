@@ -3,16 +3,22 @@ import { type Locale } from "@/lib/content";
 import { gallery } from "@/lib/gallery";
 
 /** Existing shop photos, without a carousel or an extra client bundle. */
-export function HaircutWork({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+export function HaircutWork({ locale, compact = false, title, lead }: {
+  locale: Locale;
+  compact?: boolean;
+  /** Pages locales : un titre et une phrase propres à l'intention de la page. */
+  title?: string;
+  lead?: string;
+}) {
   const shots = compact ? gallery.slice(1, 3) : gallery;
   return (
     <section id="travaux" className="section shell">
       <span className="mini">RoyalMK</span>
-      <h2 className="display h3 mt-3">{locale === "fr" ? "Nos coupes en photos." : "Haircuts at RoyalMK."}</h2>
+      <h2 className="display h3 mt-3">{title ?? (locale === "fr" ? "Nos coupes en photos." : "Haircuts at RoyalMK.")}</h2>
       <p className="mt-4 max-w-[58ch] text-mute">
-        {locale === "fr"
+        {lead ?? (locale === "fr"
           ? "Une photo vous plaît ? Montrez-la au barbier pour discuter de la longueur et des finitions souhaitées."
-          : "See a haircut you like? Show your barber the photo to discuss the length and finish you want."}
+          : "See a haircut you like? Show your barber the photo to discuss the length and finish you want.")}
       </p>
       <div className={`landing-work-grid${compact ? " landing-work-grid-compact" : ""}`}>
         {shots.map((shot) => (

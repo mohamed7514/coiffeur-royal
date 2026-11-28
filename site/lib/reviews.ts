@@ -53,7 +53,7 @@ export type Review = {
   source: string;
 };
 
-export type ReviewContext = "local" | ServiceId;
+export type ReviewContext = "local" | "coiffeur" | ServiceId;
 
 export const reviews: Review[] = [
   {
@@ -140,6 +140,8 @@ const reviewSources = {
 
 const compactReviewOrder: Partial<Record<ReviewContext, readonly string[]>> = {
   local: [reviewSources.walkIn, reviewSources.haircut, reviewSources.beard],
+  // Page « coiffeur » : l'avis qui parle de la coupe elle-même (soin, précision) d'abord.
+  coiffeur: [reviewSources.beard, reviewSources.haircut, reviewSources.walkIn],
   coupe: [reviewSources.walkIn, reviewSources.haircut, reviewSources.beard],
   enfant: [reviewSources.kids, reviewSources.walkIn, reviewSources.haircut],
   barbe: [reviewSources.beard, reviewSources.walkIn, reviewSources.haircut],
